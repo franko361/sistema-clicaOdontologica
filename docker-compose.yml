@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres_clinica
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: clinica_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./DB/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./clínica/clinica
+    container_name: backend_clinica
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/clinica_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: password
+
+  
+  frontend:
+    build:
+      context: ./proyecto-clinica-main/proyecto-clinica-main
+    container_name: frontend_clinica
+    ports:
+      - "3000:3000"
+    environment:
+      NUXT_PUBLIC_API_BASE_URL: http://backend:8080
+    depends_on:
+      - backend
+
+
+
+volumes:
+  postgres_data:

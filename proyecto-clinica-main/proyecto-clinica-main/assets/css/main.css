@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+    --text-primary: #050316;
+    --background-color: #fbfbfe;
+    --primary-color: #0c346a;
+    --secondary-color: #0174bc;
+    --tertiary-color: #026aac;
+    --accent-color: #88a9fc;
+    --accent-color2: #AFD2E9;
+    --accent-color3: #81a1f1;
+    --gray-color: #EFF1F6;
+    --card-color: #E1EDF7;
+    --card-color2: #CBD3E0;
+    --font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    background-color: var(--background-color);
+}
+
+html {
+    box-sizing: border-box;
+}
+
+.icon-color {
+    color: var(--text-primary);
+}
+
+.bg-color {
+    background-color: var(--background-color);
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+input {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.icon-blue {
+    color: var(--primary-color);
+}
+
+.icon-white {
+    color: var(--background-color)
+}
+
+.text-selected {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+a:hover {
+    transition: all 0.2s ease-in-out;
+}
+
+.scrollbar-hidden {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* Internet Explorer 10+ */
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari y Opera */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
